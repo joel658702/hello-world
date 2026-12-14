@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarbal · Prototipo Fase 1</title>
+<style>
+  :root{
+    --ink:#1d1d1f; --azul:#1e8fd5; --azul-osc:#1478c2; --fondo:#f5f4ef; --panel:#ffffff;
+    --linea:#e4e7ec; --texto:#1d1d1f; --suave:#5f6168; --pill:#eceef2;
+    font-family:'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--fondo);color:var(--texto);display:flex;flex-direction:column;min-height:100vh}
+
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--linea);
+    position:sticky;top:0;z-index:10;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand img{height:30px;width:auto;display:block}
+  .brand .sep{width:1px;height:22px;background:var(--linea)}
+  .brand .tag{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em}
+  .brand .tag span{font-weight:400;color:var(--suave)}
+  .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{background:var(--pill);color:var(--suave);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;background:var(--azul);color:#fff;text-decoration:none;
+    border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;border:0;cursor:pointer;
+    font-family:inherit;white-space:nowrap;
+  }
+  .btn:hover{background:var(--azul-osc)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--linea)}
+  .btn.ghost:hover{background:#f3f5f8}
+
+  .layout{flex:1;display:flex;min-height:0}
+  aside.nav{
+    width:250px;flex:0 0 250px;background:var(--panel);border-right:1px solid var(--linea);
+    padding:18px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;
+  }
+  .group h3{
+    font-family:Montserrat,system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--suave);margin:0 6px 8px;
+  }
+  .group .items{display:flex;flex-direction:column;gap:4px}
+  .item{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;
+    background:transparent;border-radius:10px;padding:10px 10px;cursor:pointer;font:inherit;color:var(--ink);
+    font-size:13.5px;line-height:1.25;
+  }
+  .item:hover{background:#f3f5f8}
+  .item .num{
+    flex:0 0 24px;height:24px;border-radius:8px;background:var(--pill);color:var(--suave);
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:Montserrat,system-ui,sans-serif;
+  }
+  .item.active{background:#e3f1fb;border-color:#a9d3f0;color:#0f5e99;font-weight:700}
+  .item.active .num{background:var(--azul);color:#fff}
+  .item .sub{display:block;font-size:11.5px;color:var(--suave);font-weight:400;margin-top:2px}
+  .item.active .sub{color:#1478c2}
+
+  .nav .note{
+    margin-top:auto;background:#faf9f5;border:1px solid var(--linea);border-radius:12px;padding:12px;
+    font-size:12px;line-height:1.5;color:var(--suave);
+  }
+  .nav .note b{color:var(--ink)}
+
+  main.stage{flex:1;min-width:0;overflow:auto;padding:26px 26px 40px;display:flex;justify-content:center;align-items:flex-start;background:var(--fondo)}
+  .holder{position:relative;flex:0 0 auto}
+  .scaler{position:absolute;top:0;left:0;transform-origin:top left;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.10);overflow:hidden}
+  .scaler.desktop{border-radius:10px;border:1px solid var(--linea)}
+  .scaler.mobile{border-radius:34px;border:8px solid #1d1d1f;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+  .scaler iframe{display:block;border:0;background:#fff}
+  .stage-footer{margin-top:14px;text-align:center;font-size:12px;color:var(--suave)}
+  .main-wrap{display:flex;flex-direction:column;align-items:center}
+
+  @media (max-width: 860px){
+    .layout{flex-direction:column}
+    aside.nav{width:100%;flex:0 0 auto;border-right:0;border-bottom:1px solid var(--linea);padding:10px 12px;flex-direction:row;gap:10px;overflow-x:auto}
+    .group{flex:0 0 auto}
+    .group h3{margin:0 0 6px 2px}
+    .group .items{flex-direction:row;gap:6px}
+    .item{white-space:nowrap;padding:8px 10px}
+    .item .sub{display:none}
+    .nav .note{display:none}
+    main.stage{padding:14px 10px 30px}
+    .brand .tag span{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="assets/sarbal-logo.png" alt="Sarbal · asesoría especializada">
+    <div class="sep"></div>
+    <div class="tag">Prototipo Fase 1 <span>· Diagnóstico general y nivelación de cargas</span></div>
+  </div>
+  <div class="tools">
+    <span class="pill">Datos de ejemplo</span>
+    <a class="btn ghost" id="openRaw" href="#" target="_blank" rel="noopener">Abrir sola ↗</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="nav" id="nav">
+    <div class="group">
+      <h3>Escritorio</h3>
+      <div class="items" id="grp-desktop"></div>
+    </div>
+    <div class="group">
+      <h3>Celular</h3>
+      <div class="items" id="grp-mobile"></div>
+    </div>
+    <div class="note">
+      <b>Cómo recorrerlo:</b> usa las pantallas de la izquierda (o las flechas ← →).
+      En Diagnóstico marca la casilla de autorización para habilitar <b>Grabar</b>; en Nivelación abre
+      <b>Ver informe del área</b>. Los datos son de ejemplo y se reinician al recargar.
+    </div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="main-wrap">
+      <div class="holder" id="holder">
+        <div class="scaler" id="scaler">
+          <iframe id="frame" title="Pantalla del prototipo" loading="eager"></iframe>
+        </div>
+      </div>
+      <div class="stage-footer" id="caption"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const SCREENS = [
+  {id:'01', group:'desktop', name:'Inicio', sub:'Panel de Sara · empresas y pendientes',
+   file:'pantallas/01-inicio.html', w:1440, h:1900},
+  {id:'02', group:'desktop', name:'Diagnóstico general', sub:'Grabar, transcribir y hallazgos',
+   file:'pantallas/02-diagnostico.html', w:1440, h:1240},
+  {id:'03', group:'desktop', name:'Nivelación de cargas', sub:'Áreas, informe de área y global',
+   file:'pantallas/03-nivelacion.html', w:1440, h:1240},
+  {id:'04', group:'mobile', name:'Inicio móvil', sub:'Vista de Sara en el celular',
+   file:'pantallas/04-celular-inicio.html', w:390, h:844},
+  {id:'05', group:'mobile', name:'Grabar sesión', sub:'Grabadora en el celular',
+   file:'pantallas/05-celular-grabar.html', w:390, h:844},
+  {id:'06', group:'mobile', name:'Informe de área', sub:'Informe en el celular',
+   file:'pantallas/06-celular-informe.html', w:390, h:844},
+];
+
+const frame = document.getElementById('frame');
+const scaler = document.getElementById('scaler');
+const holder = document.getElementById('holder');
+const stage = document.getElementById('stage');
+const caption = document.getElementById('caption');
+const openRaw = document.getElementById('openRaw');
+let current = 0;
+
+function buildNav(){
+  for (const s of SCREENS){
+    const b = document.createElement('button');
+    b.className = 'item';
+    b.dataset.id = s.id;
+    b.innerHTML = '<span class="num">' + s.id + '</span><span>' + s.name +
+      '<span class="sub">' + s.sub + '</span></span>';
+    b.addEventListener('click', () => show(SCREENS.indexOf(s), true));
+    document.getElementById('grp-' + (s.group === 'desktop' ? 'desktop' : 'mobile')).appendChild(b);
+  }
+}
+
+function layout(){
+  const s = SCREENS[current];
+  const availW = Math.max(280, stage.clientWidth - 52);
+  const availH = Math.max(320, stage.clientHeight - 90);
+  let scale = Math.min(1, availW / s.w);
+  if (s.group === 'desktop') {
+    // never scale desktop screens down more than needed to fit width; allow vertical scroll of the page
+    scale = Math.min(1, availW / s.w);
+  } else {
+    const byH = availH / (s.h + 16);
+    scale = Math.min(1, availW / (s.w + 16), byH);
+  }
+  scaler.className = 'scaler ' + (s.group === 'desktop' ? 'desktop' : 'mobile');
+  scaler.style.width  = (s.w + (s.group === 'mobile' ? 16 : 2)) + 'px';
+  scaler.style.height = (s.h + (s.group === 'mobile' ? 16 : 2)) + 'px';
+  scaler.style.transform = 'scale(' + scale + ')';
+  holder.style.width  = Math.round((s.w + (s.group === 'mobile' ? 16 : 2)) * scale) + 'px';
+  holder.style.height = Math.round((s.h + (s.group === 'mobile' ? 16 : 2)) * scale) + 'px';
+  frame.style.width = s.w + 'px';
+  frame.style.height = s.h + 'px';
+}
+
+function show(i, push){
+  current = Math.max(0, Math.min(SCREENS.length - 1, i));
+  const s = SCREENS[current];
+  frame.src = s.file;
+  caption.textContent = s.id + ' · ' + s.name + ' — ' + s.sub +
+    (s.group === 'mobile' ? ' (vista móvil 390 × 844)' : ' (escritorio 1440 px, desplázate para ver todo)');
+  openRaw.href = s.file;
+  document.querySelectorAll('.item').forEach(el => el.classList.toggle('active', el.dataset.id === s.id));
+  if (push && history.replaceState) history.replaceState(null, '', '#' + s.id);
+  layout();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') show(current + 1, true);
+  if (e.key === 'ArrowLeft') show(current - 1, true);
+});
+window.addEventListener('resize', layout);
+
+buildNav();
+const fromHash = SCREENS.findIndex(s => '#' + s.id === location.hash);
+show(fromHash >= 0 ? fromHash : 0, false);
+</script>
+</body>
+</html>
