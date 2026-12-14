@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sarbal · Propuesta de servicio</title>
+<style>
+  @font-face{font-family:'Montserrat';src:url('../assets/fonts/montserrat.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Montserrat';src:url('../assets/fonts/montserrat.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Montserrat';src:url('../assets/fonts/montserrat.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+  @font-face{font-family:'Montserrat';src:url('../assets/fonts/montserrat.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+  @font-face{font-family:'Open Sans';src:url('../assets/fonts/opensans-c.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Open Sans';src:url('../assets/fonts/opensans-c.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Open Sans';src:url('../assets/fonts/opensans-c.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B2B2D;background:#F3F5F8;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button,input{font-family:inherit}
+
+  .top{background:#FFFFFF;border-bottom:1px solid #E6E8EC}
+  .top-in{max-width:1320px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+  .top-in img{height:42px;width:auto;display:block}
+  nav.menu{display:flex;flex-wrap:wrap;gap:4px}
+  nav.menu a{padding:10px 16px;border-radius:999px;color:#1D1D1F;font-weight:600;font-size:14.5px}
+  nav.menu a:hover{background:#F1F4F8}
+  nav.menu a.act{background:#1D1D1F;color:#FFFFFF}
+  nav.menu span.soon{padding:10px 16px;color:#6B6E75;font-weight:600;font-size:14.5px}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .top-right .demo{font-size:12.5px;color:#5F6168}
+  .avatar{width:40px;height:40px;border-radius:50%;background:#1E8FD5;color:#FFFFFF;font:700 14px Montserrat,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+
+  main{max-width:1320px;margin:0 auto;padding:28px 32px 56px;display:flex;flex-direction:column;gap:22px}
+
+  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;background:#1D1D1F;color:#FFFFFF;border-radius:22px;padding:30px 32px;position:relative;overflow:hidden}
+  .hero .b1{position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:#1E8FD5}
+  .hero .b2{position:absolute;right:-40px;top:92px;width:240px;height:6px;background:#1D1D1F}
+  .hero .b3{position:absolute;right:-40px;top:108px;width:240px;height:4px;background:#1D1D1F}
+  .hero .txt{position:relative}
+  .hero .back{font-size:13px;font-weight:600;color:#8CCBF2}
+  .hero h1{margin:6px 0 0;font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(30px,4vw,42px);letter-spacing:-0.02em;color:#FFFFFF}
+  .hero .sub{margin-top:6px;font-size:14.5px;color:#C9CCD2}
+  .hero .etapa{position:relative;font-size:13px;font-weight:700;color:#1D1D1F;background:#FFFFFF;border-radius:999px;padding:8px 16px}
+
+  ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  ol.steps li>a,ol.steps li>span.step{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #DDE1E8;color:#44464C;font-weight:600;font-size:14px}
+  ol.steps .n{width:22px;height:22px;border-radius:50%;background:#E4E7EC;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  ol.steps li>a:hover{border-color:#A9D3F0}
+  ol.steps li.now>span.step{background:#1D1D1F;color:#FFFFFF;border-color:#1D1D1F}
+  ol.steps li.now .n{background:#1E8FD5;color:#FFFFFF}
+  ol.steps li.done .n{background:#2F7A55;color:#FFFFFF}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:22px;align-items:start}
+
+  /* --- Documento --- */
+  .doc{background:#FFFFFF;border:1px solid #DDE1E8;border-radius:20px;padding:34px 40px 30px;display:flex;flex-direction:column;gap:26px}
+  .doc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #E6E8EC}
+  .doc-top img{height:36px;width:auto;display:block}
+  .badge{font-size:12.5px;font-weight:700;color:#0F5E99;background:#E3F1FB;border-radius:999px;padding:6px 14px}
+  .overline{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5F6168}
+  .doc h2{font-family:Montserrat,sans-serif;font-weight:900;font-size:32px;letter-spacing:-0.01em;color:#1D1D1F;margin-top:6px}
+  .doc .para{font-size:15px;color:#44464C;line-height:1.55}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:#5F6168}
+  .meta b{color:#2B2B2D;font-weight:600}
+
+  .sec-title{display:flex;align-items:baseline;gap:10px;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#1D1D1F;margin-bottom:10px}
+  .sec-title .num{font-family:Montserrat,sans-serif;font-weight:900;font-size:13px;color:#1E8FD5}
+  .hint{font-size:13px;color:#5F6168;line-height:1.5}
+
+  .hallazgos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .hallazgo{border:1px solid #DDE1E8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:#FCFCFD}
+  .tag{font-size:11.5px;font-weight:700;color:#0F5E99;background:#E3F1FB;border-radius:6px;padding:2px 8px;align-self:flex-start}
+  .hallazgo p{font-size:14px;line-height:1.5;color:#2B2B2D}
+
+  .etapa-row{display:flex;gap:16px;border:1px solid #DDE1E8;border-radius:14px;padding:16px 18px;align-items:flex-start}
+  .etapa-row + .etapa-row{margin-top:10px}
+  .etapa-n{flex:0 0 38px;height:38px;border-radius:50%;background:#1D1D1F;color:#FFFFFF;font-family:Montserrat,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .etapa-body h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:#1D1D1F}
+  .etapa-body p{font-size:14.5px;color:#44464C;line-height:1.5;margin-top:4px}
+  .etapa-body .res{font-size:13.5px;color:#2F7A55;font-weight:600;margin-top:4px}
+
+  .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .paso{background:#F7F8FA;border-radius:12px;padding:14px 16px}
+  .paso b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#1E8FD5}
+  .paso span{display:block;font-size:13.5px;color:#2B2B2D;line-height:1.45;margin-top:4px}
+
+  .inversion{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;background:#F7F8FA;border:1px solid #E6E8EC;border-radius:14px;padding:18px 20px}
+  .inversion label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5F6168}
+  .money{display:flex;align-items:center;gap:8px;font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;color:#1D1D1F}
+  .money span{font-size:16px;font-weight:700;color:#5F6168}
+  #tarifa{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;color:#1D1D1F;border:1px solid transparent;border-bottom:2px dashed #9DA3AD;background:transparent;outline:none;width:260px;padding:0 2px 2px}
+  #tarifa:focus{border-bottom-color:#1E8FD5}
+  .cond{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px;color:#5F6168}
+  .cond b{color:#2B2B2D;font-weight:600}
+
+  .firma{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:8px;border-top:1px solid #E6E8EC}
+  .firma .rol{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F6168}
+  .firma .quien{font-size:15px;font-weight:700;color:#1D1D1F;margin-top:4px}
+  .firma .cargo{font-size:13px;color:#5F6168}
+  .line{height:1px;background:#9DA3AD;margin:26px 0 6px}
+
+  .doc-foot{font-size:12px;color:#6B6E75;background:#F7F8FA;border-radius:10px;padding:10px 14px;line-height:1.5}
+
+  /* --- Panel lateral --- */
+  aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+  .card{background:#FFFFFF;border:1px solid #DDE1E8;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+  .card h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:#1D1D1F}
+  .estado{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 14px;background:#E3F1FB;color:#0F5E99}
+  .estado.sent{background:#FDE8DC;color:#9A3412}
+  .estado.ok{background:#DDF3E4;color:#2F7A55}
+  .estado.no{background:#E4E7EC;color:#44464C}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#2B2B2D;line-height:1.4}
+  .check .ic{flex:0 0 20px;height:20px;border-radius:50%;background:#2F7A55;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+  .check .ic.pend{background:#E4E7EC;color:#5F6168}
+  .aviso{font-size:13px;line-height:1.5;color:#5A4708;background:#FFF6E5;border-radius:12px;padding:12px 14px}
+  .aviso.ok{color:#1F5A3D;background:#E8F6EE}
+  .aviso.neutro{color:#44464C;background:#F1F4F8}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;text-align:center}
+  .btn.primary{background:#1D1D1F;color:#FFFFFF}
+  .btn.primary:hover{background:#000000}
+  .btn.blue{background:#1E8FD5;color:#FFFFFF}
+  .btn.blue:hover{background:#1478C2}
+  .btn.ghost{background:#FFFFFF;border:1px solid #C9CED6;color:#1D1D1F;font-weight:600}
+  .btn:disabled{background:#E4E7EC;color:#5A5D64;cursor:not-allowed}
+  .acciones{display:flex;flex-direction:column;gap:10px}
+  .nota{font-size:12.5px;color:#5F6168;line-height:1.5}
+
+  @media (max-width:1080px){.grid{grid-template-columns:1fr}aside{position:static}}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a href="01-inicio.html" aria-label="Sarbal, inicio"><img src="../assets/sarbal-logo.png" alt="Sarbal · Asesoría especializada"></a>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="01-inicio.html">Inicio</a>
+        <a href="02-diagnostico.html">Diagnóstico</a>
+        <a href="03-propuesta.html" class="act" aria-current="page">Propuesta</a>
+        <a href="04-nivelacion.html">Nivelación de cargas</a>
+        <span class="soon" title="Disponible en la Versión 1">Informes · V1</span>
+      </nav>
+      <div class="top-right">
+        <span class="demo">Prototipo · datos de ejemplo</span>
+        <span class="avatar" aria-label="Sara Ballesteros">SB</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="b1" aria-hidden="true"></span><span class="b2" aria-hidden="true"></span><span class="b3" aria-hidden="true"></span>
+      <div class="txt">
+        <a href="02-diagnostico.html" class="back">← Volver al diagnóstico</a>
+        <h1>Ferretería El Roble</h1>
+        <div class="sub">Comercio · Medellín · Gerente: Jorge Restrepo · Datos de ejemplo</div>
+      </div>
+      <span class="etapa" id="etapaPill">Etapa: Propuesta</span>
+    </div>
+
+    <ol class="steps" aria-label="Etapas">
+      <li class="done"><a href="02-diagnostico.html"><span class="n">✓</span>Diagnóstico general</a></li>
+      <li class="now"><span class="step"><span class="n">2</span>Propuesta de servicio</span></li>
+      <li><a href="04-nivelacion.html"><span class="n">3</span>Nivelación de cargas</a></li>
+    </ol>
+
+    <div class="grid">
+      <!-- ================= Documento (lo que vería el cliente) ================= -->
+      <article class="doc" aria-label="Propuesta de servicio">
+        <div class="doc-top">
+          <img src="../assets/sarbal-logo.png" alt="Sarbal">
+          <span class="badge" id="docBadge">Borrador IA · tú decides</span>
+        </div>
+
+        <div>
+          <div class="overline">Propuesta de servicio</div>
+          <h2>Nivelación de cargas, perfiles y procedimientos</h2>
+          <p class="para" style="margin-top:10px">Una ruta de trabajo en tres etapas para ordenar la operación de Ferretería El Roble a partir de lo que encontramos en el diagnóstico con la gerencia.</p>
+          <div class="meta" style="margin-top:14px">
+            <span>Para: <b>Ferretería El Roble · Jorge Restrepo</b></span>
+            <span>Preparada por: <b>Sara Ballesteros · Sarbal</b></span>
+            <span><b>Diciembre de 2026</b></span>
+          </div>
+        </div>
+
+        <section>
+          <div class="sec-title"><span class="num">01</span>Lo que encontramos en el diagnóstico</div>
+          <div class="hallazgos">
+            <div class="hallazgo"><span class="tag">Operaciones</span><p>El inventario se lleva en un Excel que solo maneja una persona. Si falta, nadie sabe las existencias reales.</p></div>
+            <div class="hallazgo"><span class="tag">Gerencia</span><p>El gerente aprueba todas las compras, aun las pequeñas, y eso frena los pedidos cuando no está.</p></div>
+            <div class="hallazgo"><span class="tag">Cartera</span><p>No hay seguimiento semanal de la cartera: se cobra cuando alguien tiene tiempo.</p></div>
+            <div class="hallazgo"><span class="tag">Comercial</span><p>Las funciones de los vendedores no están escritas; cada uno atiende, despacha y cobra a su manera.</p></div>
+          </div>
+          <p class="hint" style="margin-top:10px">4 hallazgos aceptados por Sara · cada uno sale de la transcripción de la conversación con la gerencia.</p>
+        </section>
+
+        <section>
+          <div class="sec-title"><span class="num">02</span>Alcance propuesto</div>
+          <p class="hint" style="margin-bottom:12px">Las etapas las sugiere la IA a partir de los hallazgos. Sara puede quitarlas, reordenarlas o agregar nuevas antes de enviar.</p>
+          <div class="etapa-row">
+            <div class="etapa-n">1</div>
+            <div class="etapa-body">
+              <h3>Nivelación de cargas</h3>
+              <p>Entrevistamos a cada colaborador para ver cómo se reparte hoy el trabajo: tareas, tiempos, frecuencia y volumen.</p>
+              <div class="res">Resultado: informe por área y global, con cargas en horas y % de la jornada.</div>
+            </div>
+          </div>
+          <div class="etapa-row">
+            <div class="etapa-n">2</div>
+            <div class="etapa-body">
+              <h3>Perfiles y fichas de funciones</h3>
+              <p>Escribimos qué hace cada cargo, empezando por vendedores e inventario, con lo que ya salió de las entrevistas.</p>
+              <div class="res">Resultado: fichas de funciones listas para selección y evaluación.</div>
+            </div>
+          </div>
+          <div class="etapa-row">
+            <div class="etapa-n">3</div>
+            <div class="etapa-body">
+              <h3>Procedimientos de compras e inventario</h3>
+              <p>Definimos niveles de aprobación, quién responde por las existencias y el reemplazo cuando alguien no está.</p>
+              <div class="res">Resultado: procedimientos paso a paso con responsables.</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-title"><span class="num">03</span>Cómo trabajamos</div>
+          <div class="pasos">
+            <div class="paso"><b>01</b><span>Entrevistas una a una por área, con autorización para grabar.</span></div>
+            <div class="paso"><b>02</b><span>Informe por área y consolidado, revisado por Sara antes de entregar.</span></div>
+            <div class="paso"><b>03</b><span>Socialización con la gerencia y priorización de cambios.</span></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-title"><span class="num">04</span>Inversión</div>
+          <div class="inversion">
+            <label for="tarifa">Valor de la propuesta (la define Sara)
+              <span class="money">$<input id="tarifa" type="text" inputmode="numeric" value="12.800.000" aria-describedby="tarifaNota"><span>COP</span></span>
+            </label>
+            <p class="hint" id="tarifaNota" style="max-width:42ch">La IA no propone precios: la tarifa la escribe Sara. Valor de ejemplo.</p>
+          </div>
+          <div class="cond" style="margin-top:12px">
+            <span><b>Vigencia:</b> 15 días calendario (ejemplo)</span>
+            <span><b>Forma de pago:</b> la acuerda Sarbal con el cliente</span>
+            <span><b>Incluye:</b> informes por área, informe global y socialización</span>
+          </div>
+        </section>
+
+        <div class="firma">
+          <div>
+            <div class="rol">Preparada por</div>
+            <div class="line"></div>
+            <div class="quien">Sara Ballesteros</div>
+            <div class="cargo">Consultora líder · Sarbal</div>
+          </div>
+          <div>
+            <div class="rol">Aceptación del cliente</div>
+            <div class="line"></div>
+            <div class="quien">Jorge Restrepo</div>
+            <div class="cargo">Gerente · Ferretería El Roble</div>
+          </div>
+        </div>
+
+        <div class="doc-foot">Estructura de ejemplo: la plantilla definitiva de Sarbal (logotipo, secciones y condiciones) se aplica en la Versión 1. Ninguna cifra de esta propuesta sale de la IA: los hallazgos vienen de la transcripción revisada y la tarifa la escribe Sara.</div>
+      </article>
+
+      <!-- ================= Panel de Sara ================= -->
+      <aside aria-label="Revisión de Sara">
+        <section class="card">
+          <h3>Revisión de Sara</h3>
+          <span class="estado" id="estado">Borrador IA · tú decides</span>
+          <div class="check"><span class="ic">✓</span><span>4 hallazgos revisados en el diagnóstico</span></div>
+          <div class="check"><span class="ic">✓</span><span>3 etapas sugeridas (puedes ajustarlas o quitarlas)</span></div>
+          <div class="check"><span class="ic" id="icTarifa">✓</span><span>Tarifa definida: <b id="tarifaTxt">$12.800.000 COP</b></span></div>
+          <div class="acciones" id="acciones"></div>
+          <div class="acciones">
+            <button class="btn ghost" type="button" disabled title="Disponible en la Versión 1">Descargar PDF · V1</button>
+            <button class="btn ghost" type="button" disabled title="Disponible en la Versión 1">Descargar Word · V1</button>
+          </div>
+          <p class="nota">En el prototipo el envío es simulado: no sale ningún correo. En la Versión 1 la propuesta se envía al cliente y se exporta en PDF y Word con la marca Sarbal.</p>
+        </section>
+        <section class="card" style="gap:10px">
+          <h3 style="font-size:14.5px">Qué pasa al enviarla</h3>
+          <p class="nota">La empresa pasa a la etapa <b>Propuesta enviada</b>. Cuando el cliente responde, Sara registra la decisión y, si acepta, la empresa sigue a <b>Nivelación de cargas</b>.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var state = 'borrador';
+  var tarifa = document.getElementById('tarifa');
+  var tarifaTxt = document.getElementById('tarifaTxt');
+  var icTarifa = document.getElementById('icTarifa');
+  var estado = document.getElementById('estado');
+  var docBadge = document.getElementById('docBadge');
+  var etapaPill = document.getElementById('etapaPill');
+  var acciones = document.getElementById('acciones');
+
+  function fmt(n) {
+    var digits = String(n).replace(/\D/g, '');
+    if (!digits) return '';
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function syncTarifa() {
+    var v = fmt(tarifa.value);
+    tarifa.value = v;
+    tarifaTxt.textContent = v ? '$' + v + ' COP' : 'por definir';
+    icTarifa.className = 'ic' + (v ? '' : ' pend');
+    icTarifa.textContent = v ? '✓' : '•';
+  }
+
+  var COPY = {
+    borrador: {
+      estado: 'Borrador IA · tú decides', estadoCls: 'estado',
+      badge: 'Borrador IA · tú decides', etapa: 'Etapa: Propuesta',
+      html: '<button class="btn primary" type="button" data-a="enviar">Enviar propuesta al cliente</button>' +
+            '<a class="btn ghost" href="02-diagnostico.html">Volver al diagnóstico</a>'
+    },
+    enviada: {
+      estado: 'Propuesta enviada', estadoCls: 'estado sent',
+      badge: 'Enviada al cliente · esperando respuesta', etapa: 'Etapa: Propuesta enviada',
+      html: '<div class="aviso">La empresa pasó a la etapa <b>Propuesta enviada</b>. Cuando Jorge Restrepo responda, registra la decisión.</div>' +
+            '<button class="btn blue" type="button" data-a="aceptar">Registrar aceptación del cliente</button>' +
+            '<button class="btn ghost" type="button" data-a="rechazar">Marcar como no aceptada</button>'
+    },
+    aceptada: {
+      estado: 'Aceptada por el cliente', estadoCls: 'estado ok',
+      badge: 'Aceptada · lista para iniciar', etapa: 'Etapa: Nivelación de cargas',
+      html: '<div class="aviso ok">El cliente aceptó. La empresa pasa a <b>Nivelación de cargas</b>.</div>' +
+            '<a class="btn primary" href="04-nivelacion.html">Ir a Nivelación de cargas →</a>'
+    },
+    rechazada: {
+      estado: 'No aceptada', estadoCls: 'estado no',
+      badge: 'No aceptada · queda en seguimiento', etapa: 'Etapa: Propuesta enviada',
+      html: '<div class="aviso neutro">Queda en <b>Propuesta enviada</b> para seguimiento comercial.</div>' +
+            '<button class="btn ghost" type="button" data-a="borrador">Volver al borrador</button>'
+    }
+  };
+
+  function render() {
+    var c = COPY[state];
+    estado.textContent = c.estado; estado.className = c.estadoCls;
+    docBadge.textContent = c.badge;
+    etapaPill.textContent = c.etapa;
+    acciones.innerHTML = c.html;
+  }
+
+  acciones.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]');
+    if (!b) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'enviar') {
+      if (!fmt(tarifa.value)) { tarifa.focus(); return; }
+      state = 'enviada';
+    } else if (a === 'aceptar') { state = 'aceptada'; }
+    else if (a === 'rechazar') { state = 'rechazada'; }
+    else if (a === 'borrador') { state = 'borrador'; }
+    render();
+  });
+
+  tarifa.addEventListener('input', syncTarifa);
+  tarifa.addEventListener('blur', syncTarifa);
+  syncTarifa();
+  render();
+})();
+</script>
+</body>
+</html>

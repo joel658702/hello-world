@@ -95,7 +95,7 @@
   <div class="brand">
     <img src="assets/sarbal-logo.png" alt="Sarbal · asesoría especializada">
     <div class="sep"></div>
-    <div class="tag">Prototipo Fase 1 <span>· Diagnóstico general y nivelación de cargas · v1.1</span></div>
+    <div class="tag">Prototipo Fase 1 <span>· Diagnóstico general y nivelación de cargas · v1.2</span></div>
   </div>
   <div class="tools">
     <span class="pill">Datos de ejemplo</span>
@@ -108,6 +108,7 @@
     <div class="group">
       <h3>Escritorio</h3>
       <div class="items" id="grp-desktop"></div>
+      <p class="note" style="margin:8px 6px 0;font-size:11.5px;line-height:1.5;color:var(--suave)">Ruta completa: Inicio → Diagnóstico → Propuesta → Nivelación.</p>
     </div>
     <div class="group">
       <h3>Celular</h3>
@@ -115,8 +116,8 @@
     </div>
     <div class="note">
       <b>Cómo recorrerlo:</b> usa las pantallas de la izquierda (o las flechas ← →).
-      En Diagnóstico marca la casilla de autorización para habilitar <b>Grabar</b>; en Nivelación abre
-      <b>Ver informe del área</b>. Los datos son de ejemplo y se reinician al recargar.
+      En Diagnóstico marca la casilla de autorización para habilitar <b>Grabar</b>; en Propuesta edita la tarifa y pulsa
+      <b>Enviar propuesta al cliente</b>; en Nivelación abre <b>Ver informe del área</b>. Los datos son de ejemplo y se reinician al recargar.
     </div>
   </aside>
 
@@ -138,14 +139,16 @@ const SCREENS = [
    file:'pantallas/01-inicio.html', w:1440, h:1900},
   {id:'02', group:'desktop', name:'Diagnóstico general', sub:'Grabar, transcribir y hallazgos',
    file:'pantallas/02-diagnostico.html', w:1440, h:1240},
-  {id:'03', group:'desktop', name:'Nivelación de cargas', sub:'Áreas, informe de área y global',
-   file:'pantallas/03-nivelacion.html', w:1440, h:1240},
-  {id:'04', group:'mobile', name:'Inicio móvil', sub:'Vista de Sara en el celular',
-   file:'pantallas/04-celular-inicio.html', w:390, h:844},
-  {id:'05', group:'mobile', name:'Grabar sesión', sub:'Grabadora en el celular',
-   file:'pantallas/05-celular-grabar.html', w:390, h:844},
-  {id:'06', group:'mobile', name:'Informe de área', sub:'Informe en el celular',
-   file:'pantallas/06-celular-informe.html', w:390, h:844},
+  {id:'03', group:'desktop', name:'Propuesta de servicio', sub:'El documento que ve el cliente · tarifa y envío',
+   file:'pantallas/03-propuesta.html', w:1440, h:2120},
+  {id:'04', group:'desktop', name:'Nivelación de cargas', sub:'Áreas, informe de área y global',
+   file:'pantallas/04-nivelacion.html', w:1440, h:1240},
+  {id:'05', group:'mobile', name:'Inicio móvil', sub:'Vista de Sara en el celular',
+   file:'pantallas/05-celular-inicio.html', w:390, h:844},
+  {id:'06', group:'mobile', name:'Grabar sesión', sub:'Grabadora en el celular',
+   file:'pantallas/06-celular-grabar.html', w:390, h:844},
+  {id:'07', group:'mobile', name:'Informe de área', sub:'Informe en el celular',
+   file:'pantallas/07-celular-informe.html', w:390, h:844},
 ];
 
 const frame = document.getElementById('frame');
