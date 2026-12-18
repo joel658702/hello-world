@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarbal · Copiar script para crear el formulario</title>
+<style>
+  :root{--ink:#170A36;--purple:#5B4BE0;--teal:#22D5DD;--gold:#FDB54A;--line:#E5E1F0;--soft:#F6F4FB}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--soft);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+  header{background:linear-gradient(120deg,var(--ink),#2A1259 55%,#3B2AA0);color:#fff;border-radius:18px;padding:26px 28px}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}
+  header p{margin:0;color:#D9D4FF;font-size:15px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:18px}
+  h2{font-size:18px;margin:0 0 10px}
+  ol{margin:0;padding-left:22px}
+  ol li{margin:8px 0}
+  kbd{background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;width:100%;justify-content:center;margin:14px 0 8px;padding:18px 22px;
+       font-size:20px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--purple),#3E8BFF);border:0;border-radius:14px;cursor:pointer;
+       box-shadow:0 8px 20px rgba(91,75,224,.3)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.done{background:linear-gradient(90deg,#0E9F6E,#22D5DD);box-shadow:0 8px 20px rgba(14,159,110,.25)}
+  .status{min-height:22px;font-weight:700;text-align:center;font-size:15px;color:#0E9F6E;margin-bottom:6px}
+  .hint{font-size:14px;color:#5C5776;margin:6px 0 0;text-align:center}
+  textarea{width:100%;height:240px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE;
+           font-family:Consolas,"Courier New",monospace;font-size:12px;color:#2B2547;resize:vertical}
+  .note{background:#FFF7E6;border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:14px}
+  a{color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Crear el formulario de Google de Sarbal</h1>
+    <p>Esta página solo tiene el script que se pega en Google Apps Script · un botón y listo.</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · Copia el script</h2>
+    <button class="btn" id="btn" type="button">📋 Copiar el script</button>
+    <div class="status" id="st" role="status"></div>
+    <p class="hint">Si el botón no responde: haz clic dentro del texto de abajo y pulsa <kbd>Ctrl</kbd>+<kbd>A</kbd> y luego <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+    <textarea id="src" readonly spellcheck="false" aria-label="Script para copiar">/***
+ * SARBAL · Formulario de preguntas para configurar el asistente de IA
+ * ---------------------------------------------------------------------
+ * Este script crea, dentro de TU Google Drive, el Google Form con todas
+ * las preguntas (Q1–Q55), las reglas (R1–R7) y los materiales (A1–A14,
+ * B1–B10), y lo deja listo para compartir con Sara.
+ *
+ * CÓMO USARLO (una sola vez):
+ *   1. Entra a https://script.google.com con la cuenta mirugrow@gmail.com
+ *   2. Clic en «Nuevo proyecto».
+ *   3. Borra todo lo que haya en el editor y pega este archivo completo.
+ *   4. Clic en «Guardar» (icono de disquete) y luego en «Ejecutar».
+ *   5. Autoriza: «Revisar permisos» → tu cuenta → «Configuración avanzada»
+ *      → «Ir a … (no seguro)» → «Permitir». (Es tu propio script: solo crea
+ *      un formulario y lo guarda en tu Drive; no envía nada a nadie.)
+ *   6. Mira el «Registro de ejecución» (abajo): ahí aparecen los enlaces
+ *      «Para responder» (el que se le comparte a Sara) y «Para editar».
+ *
+ * Si lo ejecutas dos veces se crean dos formularios: quédate con el último
+ * (los dos primeros enlaces del registro) y borra el otro en Drive.
+ */
+
+var CFG = {
+  "titulo": "Sarbal · Preguntas para configurar el asistente de IA (Versión 1)",
+  "descripcion": "Documento de trabajo entre Sarbal y Miru Grow · 17 de diciembre de 2026.\n\nPara que la IA escriba, clasifique y proponga como lo haces tú, necesitamos saber cómo piensa y trabaja Sarbal. Responde con tus palabras; no busques respuestas perfectas.\n\nCÓMO RESPONDER\n• Las preguntas marcadas con ★ son el mínimo para arrancar la configuración de la Versión 1 (28 preguntas y 5 reglas). El resto lo puedes completar después.\n• Si un tema no existe en Sarbal, escribe «no existe»: lo resolvemos de otra forma y no frena el arranque.\n• Puedes enviar el formulario varias veces: cada envío queda registrado y sumamos tus respuestas (útil si prefieres ir por partes).\n• Nada se usa para entrenar modelos de terceros y rige el anexo de protección de datos del proyecto.\n\nPARA APOYARTE\n• Prototipo navegable: https://joel658702.github.io/hello-world/\n• Manual interactivo (qué hace cada botón y qué quedará en la Versión 1): https://joel658702.github.io/hello-world/manual.html\n• Documento en PDF: carpeta de Drive «Reuniones con Sarbal».",
+  "confirmacion": "¡Gracias, Sara! Tus respuestas quedaron registradas. Si quieres completar o ajustar algo, vuelve a entrar y envía el formulario de nuevo: sumamos cada respuesta. Con esto preparamos las instrucciones de la IA (V1-14) y te escribimos con la siguiente versión.",
+  "carpeta": "1aicPBI5W51eADUXhwi-rByCVFoIibrgl"
+};
+
+var SECCIONES = [
+  {
+    "t": "01 · Identidad de Sarbal",
+    "d": "Quién es Sarbal, qué promete, cómo habla y cómo firma. (Ref. alcance: V1-14)",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q1 · ¿Cómo le describirías Sarbal a un gerente que no te conoce, en una o dos frases? Esa es la frase que la IA debe poder decir y defender.",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "★ Q2 · ¿Qué hace Sarbal que no haga otro consultor? ¿Y qué no es Sarbal (por ejemplo: no es contabilidad, no es outsourcing, no es un software)?",
+        "h": "Saber qué no somos evita que la IA prometa de más."
+      },
+      {
+        "t": "P",
+        "q": "★ Q3 · ¿Cómo hablas con un gerente y cómo con un colaborador? ¿Usas “usted” o “tú”, formal o cercano? ¿Qué palabras usas siempre y cuáles evitas?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "★ Q4 · Nombres canónicos. Completa con los términos de Sarbal: ¿nivelación de cargas o carga laboral? ¿perfil de cargo o ficha de funciones? ¿hallazgo, brecha o problema? ¿SGC o sistema de gestión?",
+        "h": "Con esta lista la IA dice siempre lo mismo y con tu vocabulario."
+      },
+      {
+        "t": "P",
+        "q": "Q5 · ¿Cómo firmas y presentas tus documentos: logotipo, colores, tipografía, pie de página, autor? Ya vimos la carpeta «Logos y Gestión de marca Sarbal»: ¿es la versión vigente o hay cambios?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "★ Q6 · ¿Qué credenciales y cifras pueden aparecer en una propuesta o informe (años de experiencia, empresas acompañadas, sectores, certificaciones, alianzas)? ¿Cuáles no se mencionan nunca?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q7 · ¿En qué sectores tienes experiencia y en cuáles prefieres no trabajar? ¿Qué peso tienen las inmobiliarias entre tus clientes?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q8 · ¿Qué documentos comerciales existentes debe respetar la IA (presentación institucional, brochure, página web)? Comparte enlaces o archivos.",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q9 · Nombre exacto de la marca y la razón social: ¿Sarbal, Sarbal Consultores, Sarbal S.A.S.? ¿Hay un eslogan o una bajada de marca que use siempre?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q10 · ¿Hay temas que no queremos que la IA toque: precios de la competencia, política, religión, comparaciones, referencias a clientes sin permiso?",
+        "h": ""
+      }
+    ]
+  },
+  {
+    "t": "2.1 · Hallazgos del diagnóstico general · Q11 – Q17",
+    "d": "Ref. alcance: V1-15.",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q11 · ¿Qué es un hallazgo para Sarbal y qué no lo es? ¿Siempre debe estar respaldado por una frase de la conversación o por un documento?",
+        "h": "Ref. alcance: V1-15."
+      },
+      {
+        "t": "P",
+        "q": "★ Q12 · ¿Cómo se redacta un hallazgo: en presente, impersonal, en cuántas palabras? Comparte un ejemplo real bien escrito y otro que descartarías.",
+        "h": "Ref. alcance: V1-15."
+      },
+      {
+        "t": "P",
+        "q": "★ Q13 · ¿Qué áreas usas para clasificarlos (Operaciones, Gerencia, Cartera, Comercial…)? ¿Es una lista estándar o la defines por empresa? En el prototipo el campo se puede editar.",
+        "h": "Ref. alcance: V1-15."
+      },
+      {
+        "t": "P",
+        "q": "★ Q14 · ¿Qué prioridades usas y con qué criterio (Alta / Media / Baja / Crítica)? El prototipo usa Alta y Media: ¿agregamos “Baja”?",
+        "h": "Ref. alcance: V1-15."
+      },
+      {
+        "t": "P",
+        "q": "★ Q15 · ¿Cuántos hallazgos esperas por diagnóstico (rango) y cómo los ordenas en la pantalla?",
+        "h": "Ref. alcance: V1-15."
+      },
+      {
+        "t": "P",
+        "q": "Q16 · ¿Qué tipos de hallazgos sueles encontrar: procesos, personas, tecnología, indicadores, riesgos? ¿Tienes una taxonomía propia?",
+        "h": "Ref. alcance: V1-15."
+      },
+      {
+        "t": "P",
+        "q": "Q17 · ¿Cuándo descartas un hallazgo propuesto? ¿Qué debería hacer la IA cuando no tiene evidencia suficiente para afirmar algo?",
+        "h": "Ref. alcance: V1-15."
+      }
+    ]
+  },
+  {
+    "t": "2.2 · Puntos clave de la conversación · Q18",
+    "d": "Ref. alcance: V1-15.",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q18 · ¿Qué son para ti los “puntos clave” de la conversación con gerencia y cuántos deben salir? (el prototipo muestra tres). ¿Deben citar las cifras que se mencionaron, como “12 colaboradores”?",
+        "h": "Ref. alcance: V1-15."
+      }
+    ]
+  },
+  {
+    "t": "2.3 · Propuesta de servicio · Q19 – Q28",
+    "d": "Ref. alcance: V1-16.",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q19 · ¿Cuál es la estructura exacta de tu propuesta y en qué orden? (¿quiénes somos?, ¿lo que encontramos?, alcance por etapas, metodología, cronograma, inversión, forma de pago, vigencia, aceptación)",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "★ Q20 · ¿Qué etapas de trabajo ofreces normalmente y cómo se llaman? La propuesta de ejemplo del prototipo propone: 1) Nivelación de cargas, 2) Perfiles y fichas de funciones, 3) Procedimientos de compras e inventario. ¿Cuáles son las reales?",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "★ Q21 · ¿Cómo pones precio: por etapa, por horas, por tamaño de empresa, por servicio mensual? ¿Cifras fijas o rangos? ¿Qué exprimes en COP y qué en USD?",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "★ Q22 · ¿Qué condiciones van siempre: anticipo, formas de pago, vigencia, IVA, confidencialidad? ¿Quién “prepara” y quién firma? (en el prototipo la tarifa es un campo que tú escribes)",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "Q23 · ¿Cuántas propuestas envías al mes y cuántas te aceptan? No es para medirte: es para ajustar el nivel de detalle y el tono.",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "Q24 · ¿Qué no puede escribir nunca la IA en una propuesta: precios, plazos, garantías, descuentos, promesas de resultados, referencias de clientes?",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "Q25 · ¿Tienes una propuesta aceptada y una no aceptada que nos puedas compartir como ejemplo? (puedes anonimizar los datos del cliente)",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "Q26 · ¿Cómo manejas la vigencia y el seguimiento (enviada → aceptada / no aceptada)? ¿Qué texto escribirías cuando el cliente acepta?",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "Q27 · ¿La propuesta se entrega en PDF, en Word o en ambos? ¿Cuál prefieren tus clientes?",
+        "h": "Ref. alcance: V1-16."
+      },
+      {
+        "t": "P",
+        "q": "Q28 · ¿En qué casos recomiendas empezar por nivelación de cargas y en qué casos por perfiles y fichas? Nos contaste que la mayoría empieza por nivelación: queremos el criterio exacto.",
+        "h": "Ref. alcance: V1-16."
+      }
+    ]
+  },
+  {
+    "t": "2.4 · Entrevista de nivelación de cargas · Q29 – Q37",
+    "d": "Ref. alcance: V1-19.",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q29 · ¿Tienes un cuestionario guía de entrevista al colaborador? ¿Nos lo compartes con el orden de las preguntas? ¿Cuánto dura una entrevista típica?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "★ Q30 · ¿Cuántos colaboradores entrevistas en una nivelación típica y de cuántas áreas? (por ejemplo, entre 5 y 15 personas)",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "★ Q31 · ¿Qué datos registras por tarea: nombre, frecuencia (diaria, semanal, mensual, eventual), veces por frecuencia, duración en minutos u horas, volumen, herramienta, quién la hace, de quién depende? ¿Tienes una planilla que podamos ver?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "★ Q32 · ¿Cómo conviertes frecuencia × duración en horas al mes? ¿Usas 160 horas por persona al mes (20 días × 8 horas)? ¿Descuentas ausentismo, tiempo no productivo, pausas o almuerzo? ¿Con qué porcentaje?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "★ Q33 · ¿Qué umbrales usas para decir sobrecarga, adecuado o capacidad disponible? En el prototipo: más de 100 % es sobrecarga y menos de 60 % es capacidad disponible. ¿Te sirven así?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "★ Q34 · ¿Cómo presentas la carga en el informe: horas al mes, porcentaje de la jornada, personas necesarias? ¿Muestras el cálculo paso a paso?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "Q35 · ¿Qué señales de competencias buscas en la entrevista? ¿Cómo decides que alguien es comercial, operativo o administrativo?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "Q36 · ¿Qué recomendaciones haces con más frecuencia: redistribuir tareas, crear un cargo, automatizar, contratar, cambiar horarios? ¿Con qué datos las sustentas?",
+        "h": "Ref. alcance: V1-19."
+      },
+      {
+        "t": "P",
+        "q": "Q37 · ¿Qué información de la entrevista no se debe guardar ni enviar a la IA (salud, salario, familia, quejas personales)? ¿Qué hacemos con los nombres de las personas?",
+        "h": "Ref. alcance: V1-19."
+      }
+    ]
+  },
+  {
+    "t": "2.5 · Informes de área y globales · Q38 – Q42",
+    "d": "Ref. alcance: V1-22.",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q38 · ¿Cuál es la estructura de tu informe de área (títulos, orden, tablas, extensión)? ¿Cuándo consideras que el informe es “utilizable” para un gerente?",
+        "h": "Ref. alcance: V1-22."
+      },
+      {
+        "t": "P",
+        "q": "★ Q39 · ¿Qué va en el informe global que no esté en el de área? ¿Lo firmas con tu nombre? ¿Se presenta a la gerencia en sesión o se envía?",
+        "h": "Ref. alcance: V1-22."
+      },
+      {
+        "t": "P",
+        "q": "Q40 · ¿Nos compartes dos o tres informes reales (por área y globales) que podamos usar como ejemplo?",
+        "h": "Ref. alcance: V1-22."
+      },
+      {
+        "t": "P",
+        "q": "Q41 · ¿Cómo nombras las versiones y llevas control de cambios (v1, final, final-final)? ¿Cómo quieres que se llame el archivo que exporte la plataforma?",
+        "h": "Ref. alcance: V1-22."
+      },
+      {
+        "t": "P",
+        "q": "Q42 · ¿Qué gráficos o tablas quieres ver sí o sí (carga por persona, tareas por frecuencia, mapa de procesos)?",
+        "h": "Ref. alcance: V1-22."
+      }
+    ]
+  },
+  {
+    "t": "03 · Método: cómo trabaja Sarbal",
+    "d": "Cómo se recorre un cliente, cuándo se pasa de una etapa a otra y qué no puede fallar. (Q43 – Q49)",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q43 · Descríbeme el ciclo completo de un cliente, desde la primera conversación hasta el cierre, en el orden en que ocurre.",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "★ Q44 · ¿Cuándo pasas de Diagnóstico a Propuesta y de Propuesta a Nivelación? ¿Qué debe pasar exactamente para avanzar (qué firma, qué pago, qué decisión)?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "★ Q45 · ¿Cuáles son las entregas obligatorias de cada etapa y cuáles son opcionales?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q46 · ¿Cómo es tu cliente ideal: tamaño (colaboradores, ventas), sector, ciudad? ¿Cuál no es tu cliente?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q47 · ¿Qué errores que ocurren hoy al documentar quieres que la IA evite sí o sí? (lista concreta)",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q48 · ¿Cuáles son las 8–10 preguntas que nunca faltan en tu diagnóstico general?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q49 · Cuando un cliente ya tiene avances o documentos (perfiles, SGC, manuales), ¿cómo los incorporas al diagnóstico?",
+        "h": ""
+      }
+    ]
+  },
+  {
+    "t": "04 · Reglas y límites del asistente",
+    "d": "Estas son las reglas de partida, tomadas del prototipo y del alcance del proyecto. Dinos cuáles confirmas y cuáles ajustas.",
+    "items": [
+      {
+        "t": "MC",
+        "q": "★ R1 · “La IA propone, Sara decide”: nada llega a un cliente sin tu revisión y aprobación. Los estados del informe (Borrador IA → Revisado por Sara → Aprobado → Socializado) respetan ese orden.",
+        "h": "Marca «Lo confirmo» si la regla queda igual, o «Lo ajusto» y lo explicas en la pregunta «Ajustes a las reglas».",
+        "c": [
+          "Lo confirmo",
+          "Lo ajusto (lo explico abajo)"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "★ R2 · “La IA no inventa”: si un dato no está en la grabación o en los documentos, lo marca como “supuesto a validar” y no lo afirma como hecho.",
+        "h": "Marca «Lo confirmo» si la regla queda igual, o «Lo ajusto» y lo explicas en la pregunta «Ajustes a las reglas».",
+        "c": [
+          "Lo confirmo",
+          "Lo ajusto (lo explico abajo)"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "★ R3 · “La IA no fija ni cambia precios, plazos ni condiciones legales”: la tarifa, la vigencia y la forma de pago las escribes tú; la IA solo las toma de tus plantillas.",
+        "h": "Marca «Lo confirmo» si la regla queda igual, o «Lo ajusto» y lo explicas en la pregunta «Ajustes a las reglas».",
+        "c": [
+          "Lo confirmo",
+          "Lo ajusto (lo explico abajo)"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "★ R4 · Tono por defecto: español de Colombia, “usted” con gerencia, vocabulario de Sarbal, sin anglicismos ni relleno.",
+        "h": "Marca «Lo confirmo» si la regla queda igual, o «Lo ajusto» y lo explicas en la pregunta «Ajustes a las reglas».",
+        "c": [
+          "Lo confirmo",
+          "Lo ajusto (lo explico abajo)"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "★ R5 · Datos personales (Ley 1581 de 2012): se graba solo con autorización registrada; el audio se borra después de transcribir; lo que se envía a la IA va seudonimizado (sin nombres, cédulas ni teléfonos); solo tú ves las transcripciones.",
+        "h": "Marca «Lo confirmo» si la regla queda igual, o «Lo ajusto» y lo explicas en la pregunta «Ajustes a las reglas».",
+        "c": [
+          "Lo confirmo",
+          "Lo ajusto (lo explico abajo)"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "R6 · ¿La IA debe citar la fuente cuando afirma algo (frase de la transcripción, documento o cálculo)? ¿Cómo quieres que se cite?",
+        "h": "",
+        "c": [
+          "Sí, con la frase entre comillas",
+          "Solo la referencia (minuto / sección)",
+          "No hace falta",
+          "Otra forma (la explico en «Ajustes a las reglas»)"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "R7 · Cuando no sabe o no alcanza la evidencia, ¿qué debe responder exactamente? Propuesta: “No hay información suficiente en la entrevista para afirmar X; conviene confirmarlo con gerencia.”",
+        "h": "",
+        "c": [
+          "Me sirve tal como está",
+          "Prefiero otra frase (la escribo en «Ajustes a las reglas»)"
+        ]
+      },
+      {
+        "t": "P",
+        "q": "Ajustes a las reglas · Si marcaste «Lo ajusto» (o «Prefiero otra frase»), descríbelo aquí con su número: R1, R2…",
+        "h": "Ejemplo: «R3 lo ajusto: la vigencia siempre es de 30 días salvo que diga otra cosa». Si confirmas todas, escribe «Ninguno»."
+      },
+      {
+        "t": "P",
+        "q": "Q50 · ¿Se pueden mencionar nombres de clientes o de empresas en los ejemplos que use la IA? ¿Con permiso previo o siempre anonimizados?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q51 · ¿Idioma y formato: español de Colombia, cifras en COP, fechas día/mes/año, “checklist” o “lista de chequeo”? ¿Qué preferencias tienes?",
+        "h": ""
+      }
+    ]
+  },
+  {
+    "t": "05 · Materiales que necesitamos de Sarbal",
+    "d": "Marca lo que ya tienes. Los archivos los puedes enviar por correo, respondiendo al mensaje de Tatiana, o subirlos a la carpeta de Drive «Reuniones con Sarbal». Aquí solo nos dices qué tienes y cuándo lo puedes enviar. Si algo no existe, dilo: lo resolvemos de otra forma y no frena el arranque.",
+    "items": [
+      {
+        "t": "CB",
+        "q": "Grupo A · ¿Cuáles ya tienes disponibles para enviarnos? (marca todos los que sí)",
+        "h": "Los marcados con ★ son los que desbloquean la configuración de la IA. Si un material no existe, escríbelo en la pregunta de aclaraciones.",
+        "c": [
+          "A1 ★ Metodología Sarbal · PDF · Word · PPT",
+          "A2 ★ Cuestionario de diagnóstico general · Word · PDF",
+          "A3 ★ Cuestionario de nivelación de cargas · Word · PDF",
+          "A4 ★ 3 diagnósticos reales completos · PDF · Word",
+          "A5 ★ 3 propuestas reales · PDF · Word",
+          "A6 ★ 2–3 informes de nivelación reales · PDF · Word",
+          "A7 ★ 3 grabaciones reales · Audio · video",
+          "A8 ★ Planilla de tareas típicas · Excel",
+          "A9 ★ Texto de autorización de grabación · Word · PDF",
+          "A10 ★ Catálogo de servicios · Word · PDF",
+          "A11 Plantilla de propuesta y de acta · Word · PDF",
+          "A12 Instrucciones o prompts actuales · Texto",
+          "A13 2 correos reales a gerentes · Texto",
+          "A14 Marca vigente · Drive · carpeta de marca"
+        ]
+      },
+      {
+        "t": "CB",
+        "q": "Grupo B · ¿Cuáles tienes disponibles? (insumos de las versiones 2 y 3)",
+        "h": "No bloquean la Versión 1; nos sirven para diseñar la Versión 2.",
+        "c": [
+          "B1 Perfil de cargo o ficha de funciones · Word",
+          "B2 Diccionario de competencias · Excel · Word",
+          "B3 Manual de procesos o SGC de ejemplo · Word · PDF",
+          "B4 Informe de avance semanal · Word · PDF",
+          "B5 Formatos de indicadores actuales · Excel",
+          "B6 Lista de indicadores frecuentes · Excel",
+          "B7 Normas o modelos que quieres primero · Lista",
+          "B8 Fórmula del índice de riesgo del SGC · Texto",
+          "B9 Lista de clientes y sectores · Lista",
+          "B10 Cifras o resultados de tu trabajo · Word · PPT"
+        ]
+      },
+      {
+        "t": "MC",
+        "q": "¿Cuándo nos puedes hacer llegar los materiales del Grupo A (los marcados con ★)?",
+        "h": "",
+        "c": [
+          "Antes del viernes 18 de diciembre",
+          "Lunes 21 o martes 22 de diciembre",
+          "Más adelante (lo vemos en la sesión)",
+          "Otra fecha (la escribo abajo)"
+        ]
+      },
+      {
+        "t": "P",
+        "q": "¿Algo que aclarar sobre los materiales? (por ejemplo: cuál no existe, en qué formato está, si hay que anonimizarlo o si lo tienes en físico)",
+        "h": ""
+      }
+    ]
+  },
+  {
+    "t": "06 · Validación: cómo comprobamos que la IA «suena a Sarbal»",
+    "d": "Rúbrica acordada (criterio del alcance: «Sara califica como utilizable el borrador de 3 diagnósticos reales»):\n1) Fidelidad — todo lo que afirma está en la grabación o en los documentos; nada inventado. Lo dudoso va marcado como supuesto.\n2) Estructura Sarbal — el orden y las secciones que usas tú, no un formato genérico de IA.\n3) Utilidad para el gerente — lo entiende y lo puede accionar sin una segunda explicación.\n4) Voz Sarbal — tu vocabulario, tu tono, sin anglicismos ni relleno.\n5) Reglas — respeta precios, datos personales y «la IA propone, Sara decide».",
+    "items": [
+      {
+        "t": "P",
+        "q": "★ Q52 · ¿Te sirven esos cinco criterios? ¿Le agregarías o quitarías alguno? ¿Cómo calificas cada pieza: cumple / no cumple o con nota 1–5?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "★ Q53 · Para la prueba de calidad (V1-08) necesitamos 3 grabaciones reales. ¿En qué fecha nos las puedes hacer llegar, y nos acompañas la transcripción “ideal” de al menos una?",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q54 · ¿Cuánto tiempo por semana puedes dedicar a revisar la primera versión? (en el alcance quedó una respuesta de hasta 5 días hábiles por entrega)",
+        "h": ""
+      },
+      {
+        "t": "P",
+        "q": "Q55 · Si una respuesta de la IA no te sirve, ¿cómo prefieres marcarlo: comentario dentro del archivo, lista numerada de errores o reunión de 30 minutos?",
+        "h": ""
+      }
+    ]
+  },
+  {
+    "t": "07 · Para cerrar",
+    "d": "Cualquier cosa que se nos haya escapado y que necesitemos saber para que la IA trabaje como Sarbal.",
+    "items": [
+      {
+        "t": "P",
+        "q": "¿Algo más que quieras agregar, corregir o preguntar?",
+        "h": "Opcional."
+      },
+      {
+        "t": "S",
+        "q": "Nombre de quien responde (opcional)",
+        "h": "Por si responde más de una persona del equipo de Sarbal."
+      }
+    ]
+  }
+];
+
+function crearFormularioSarbal() {
+  var F = FormApp.create(CFG.titulo);
+  F.setDescription(CFG.descripcion);
+  F.setProgressBar(true);
+  F.setConfirmationMessage(CFG.confirmacion);
+  try { F.setAllowResponseEdits(true); } catch (e) {}
+
+  for (var s = 0; s &lt; SECCIONES.length; s++) {
+    var sec = SECCIONES[s];
+    // Cada sección empieza con una página nueva. La primera página queda como
+    // portada: la respuesta arranca en «Siguiente» («01 · Identidad»).
+    var pag = F.addPageBreakItem();
+    pag.setTitle(sec.t);
+    if (sec.d) pag.setHelpText(sec.d);
+    for (var k = 0; k &lt; sec.items.length; k++) {
+      var it = sec.items[k];
+      var pregunta;
+      if (it.t === 'P') {
+        pregunta = F.addParagraphTextItem();
+        pregunta.setTitle(it.q);
+        if (it.h) pregunta.setHelpText(it.h);
+      } else if (it.t === 'S') {
+        pregunta = F.addTextItem();
+        pregunta.setTitle(it.q);
+        if (it.h) pregunta.setHelpText(it.h);
+      } else if (it.t === 'MC') {
+        pregunta = F.addMultipleChoiceItem();
+        pregunta.setTitle(it.q);
+        if (it.h) pregunta.setHelpText(it.h);
+        pregunta.setChoiceValues(it.c);
+      } else if (it.t === 'CB') {
+        pregunta = F.addCheckboxItem();
+        pregunta.setTitle(it.q);
+        if (it.h) pregunta.setHelpText(it.h);
+        pregunta.setChoiceValues(it.c);
+      }
+    }
+  }
+
+  // Guardar el formulario en la carpeta «Reuniones con Sarbal» (si existe).
+  // El enlace «Para responder» funciona para cualquier persona con el enlace.
+  // Si Sara no lo puede abrir, en Drive: Compartir → Cualquiera con el enlace → Lector.
+  try {
+    DriveApp.getFileById(F.getId()).moveTo(DriveApp.getFolderById(CFG.carpeta));
+  } catch (e) {
+    Logger.log('Aviso: el formulario se creó pero no se pudo mover a la carpeta: ' + e);
+  }
+
+  Logger.log('LISTO');
+  Logger.log('Para responder (enviar a Sara): ' + F.getPublishedUrl());
+  Logger.log('Para editar: ' + F.getEditUrl());
+  Logger.log('ID del formulario: ' + F.getId());
+  Logger.log('Preguntas creadas: ' + (F.getItems().length - SECCIONES.length));
+  return F.getPublishedUrl();
+}
+</textarea>
+  </div>
+
+  <div class="card">
+    <h2>2 · Pega el script en Google</h2>
+    <ol>
+      <li>En la pestaña de <b>script.google.com</b> (donde dice <i>Proyecto sin título</i> y <b>Código.gs</b>): haz clic dentro del cuadro del código, pulsa <kbd>Ctrl</kbd>+<kbd>A</kbd> y borra con <kbd>Supr</kbd>.</li>
+      <li>Pega lo copiado con <kbd>Ctrl</kbd>+<kbd>V</kbd>. Debe verse un texto largo que empieza por <code>/*** SARBAL</code>.</li>
+      <li>Clic en <b>Guardar</b> (icono de disquete 💾) y después en <b>Ejecutar</b>.</li>
+      <li>Si Google pide permisos: <b>Revisar permisos</b> → tu cuenta → <b>Configuración avanzada</b> → <b>Ir a … (no seguro)</b> → <b>Permitir</b>.</li>
+      <li>Abajo, en <b>Registro de ejecución</b>, copia la línea que empieza por <b>Para responder (enviar a Sara):</b> y pégala en el chat de Hermes.</li>
+    </ol>
+    <div class="note"><b>¿Para qué sirve el script?</b> Crea dentro de tu Drive (carpeta «Reuniones con Sarbal») el formulario con las 55 preguntas, las 7 reglas y los 24 materiales, y te da el enlace para responder. Solo crea ese formulario; no envía correos ni lee tus archivos.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var ta = document.getElementById('src');
+  var btn = document.getElementById('btn');
+  var st = document.getElementById('st');
+  function ok(){
+    btn.classList.add('done');
+    btn.textContent = '✓ Copiado — ahora pégalo en Apps Script (Ctrl+V)';
+    st.textContent = 'Listo. El script quedó en el portapapeles.';
+  }
+  function fallback(){
+    try {
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var hecho = document.execCommand('copy');
+      if (hecho) { ok(); return; }
+    } catch (e) {}
+    st.textContent = 'No se pudo copiar solo: selecciona el texto y usa Ctrl+A / Ctrl+C.';
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(ok).catch(fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
